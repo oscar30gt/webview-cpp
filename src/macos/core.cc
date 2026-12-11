@@ -403,16 +403,32 @@ void WebviewWindow::setFrame(WindowFrameStyle frameStyle) {
             win.styleMask &= ~NSWindowStyleMaskFullSizeContentView;
             win.titlebarAppearsTransparent = NO;
             win.titleVisibility = NSWindowTitleVisible;
+            win.toolbar = nil;
             break;
         }
         case WindowFrameStyle::NoTitlebar: {
             win.styleMask |= (NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable | NSWindowStyleMaskFullSizeContentView);
             win.titlebarAppearsTransparent = YES;
             win.titleVisibility = NSWindowTitleHidden;
+
+            // An empty toolbar with the unified style places the traffic lights like Finder,
+            // Safari or Mail (taller band, further from the corner). The toolbar has no items
+            // and the title bar is transparent, so nothing else becomes visible.
+            if (@available(macOS 11.0, *)) {
+                if (!win.toolbar) {
+                    NSToolbar* toolbar = [[NSToolbar alloc] initWithIdentifier:@"WebviewWindowToolbar"];
+#if !__has_feature(objc_arc)
+                    [toolbar autorelease];
+#endif
+                    win.toolbar = toolbar;
+                }
+                win.toolbarStyle = NSWindowToolbarStyleUnified;
+            }
             break;
         }
         case WindowFrameStyle::None: {
             win.styleMask = NSWindowStyleMaskBorderless | NSWindowStyleMaskResizable;
+            win.toolbar = nil;
             break;
         }
     }

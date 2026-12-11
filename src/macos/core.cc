@@ -411,8 +411,8 @@ void WebviewWindow::setFrame(WindowFrameStyle frameStyle) {
             win.titlebarAppearsTransparent = YES;
             win.titleVisibility = NSWindowTitleHidden;
 
-            // An empty toolbar with the unified style places the traffic lights like Finder,
-            // Safari or Mail (taller band, further from the corner). The toolbar has no items
+            // An empty toolbar with the unified compact style places the traffic lights like Terminal
+            // (~38pt band, a bit further from the corner). The toolbar has no items
             // and the title bar is transparent, so nothing else becomes visible.
             if (@available(macOS 11.0, *)) {
                 if (!win.toolbar) {
@@ -422,7 +422,7 @@ void WebviewWindow::setFrame(WindowFrameStyle frameStyle) {
 #endif
                     win.toolbar = toolbar;
                 }
-                win.toolbarStyle = NSWindowToolbarStyleUnified;
+                win.toolbarStyle = NSWindowToolbarStyleUnifiedCompact;
             }
             break;
         }

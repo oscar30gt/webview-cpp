@@ -81,8 +81,8 @@ static CaptionMetrics captionMetrics(HWND hwnd)
     const int padded = systemMetricForDpi(SM_CXPADDEDBORDER, m.dpi);
     m.resize = systemMetricForDpi(SM_CYSIZEFRAME, m.dpi) + padded;
     m.corner = MulDiv(5, m.dpi, 96);
-    m.btnW = MulDiv(46, m.dpi, 96); // Windows 11 caption button size
-    m.btnH = MulDiv(32, m.dpi, 96);
+    m.btnW = MulDiv(46, m.dpi, 96); // Windows 11 caption button width
+    m.btnH = MulDiv(40, m.dpi, 96); // Matches the macOS unified compact title bar band
     return m;
 }
 
